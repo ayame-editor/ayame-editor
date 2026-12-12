@@ -82,50 +82,17 @@ For files where a single wrong byte is unacceptable, see the
 (byte-exact save, crash recovery, encoding round-trips) and the tests that
 verify each one.
 
-## Code signing policy
+## Release verification
 
-Status: releases are not code-signed. The SignPath Foundation application was
-not accepted yet because its free tier asks for an established usage record.
-We plan to reapply once the project has one; until then, Windows and macOS
-releases remain unsigned. Verify downloads with the `.sha256` files or
-`SHA256SUMS` published with each release; releases made after v0.10.3 also carry
-a GitHub build attestation (`gh attestation verify`, see
+Releases are not code-signed, so Windows SmartScreen or macOS Gatekeeper may
+warn on first run. Verify downloads with the `.sha256` files or `SHA256SUMS`
+published with each release; releases made after v0.10.3 also carry a GitHub
+build attestation (`gh attestation verify`, see
 [docs/PACKAGING.md](docs/PACKAGING.md#verifying-a-build)).
-
-> Free code signing provided by [SignPath.io](https://signpath.io/), certificate
-> by [SignPath Foundation](https://signpath.org/).
-
-### What will be signed
-
-- Native Windows executables published by this project on
-  [GitHub Releases](https://github.com/ayame-editor/ayame-editor/releases).
-- macOS and Linux artifacts are currently outside this code-signing policy.
-
-### Build and signing process
-
-- Release artifacts are built from this public repository by
-  [GitHub Actions](https://github.com/ayame-editor/ayame-editor/actions).
-- Only artifacts produced by the repository's release workflow are submitted
-  to SignPath. SignPath holds the private signing key; this repository does not
-  store or handle it.
-
-### Team roles
-
-- Authors: [hjosugi](https://github.com/hjosugi), the repository owner, may
-  modify the repository without an additional review.
-- Reviewers: [hjosugi](https://github.com/hjosugi) reviews changes proposed by
-  external contributors before merge.
-- Approvers: [hjosugi](https://github.com/hjosugi) explicitly approves every
-  signing request before an artifact is signed.
-
-### Privacy
 
 Ayame does not upload opened document contents or telemetry. Its optional and
 configured network behavior, including GitHub release checks and downloads, is
 documented in the [privacy policy](PRIVACY.md).
-
-See [Windows code signing](docs/PACKAGING.md#windows-code-signing) for the
-release workflow, secrets, and verification procedure.
 
 ## License
 

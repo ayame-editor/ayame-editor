@@ -293,7 +293,7 @@ jobs:
           restore-keys: cargo-${{ runner.os }}-${{ github.job }}-
       - name: Build Windows executable
         run: cargo build --release --locked -p ayame-cli
-      - name: Verify SignPath metadata
+      - name: Verify executable metadata
         shell: pwsh
         run: |
           $binary = "target/release/ayame.exe"

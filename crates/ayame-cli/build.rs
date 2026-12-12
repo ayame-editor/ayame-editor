@@ -376,7 +376,7 @@ fn generate_themes_css(themes: &Value) -> String {
     css
 }
 
-/// Embed the version fields that SignPath validates before accepting a Windows
+/// Embed the product and version fields shown in the Windows file properties of the
 /// executable. `winres` derives FileVersion and ProductVersion from the Cargo
 /// package version; the remaining strings live in Cargo.toml so they are easy
 /// to audit alongside the package metadata.

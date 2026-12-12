@@ -82,49 +82,17 @@ Project への参加には[行動規範](CODE_OF_CONDUCT.ja.md)が適用され�
 （バイト正確な保存・クラッシュ復元・エンコーディング往復などの正確性の約束と、
 それを検証するテスト）をまとめています。
 
-## Code signing policy（コード署名ポリシー）
+## リリースの検証
 
-Status: release にコード署名はありません。SignPath Foundation への申請は、無料枠が一定の利用実績を
-求めるため、現時点では承認されませんでした。利用実績がついた段階で再申請する予定です。それまでは
-Windows / macOS の release は未署名です。ダウンロードしたファイルは、各 release の `.sha256` または
+release にコード署名はないため、初回起動時に Windows SmartScreen や macOS Gatekeeper の
+警告が出ることがあります。ダウンロードしたファイルは、各 release の `.sha256` または
 `SHA256SUMS` で検証してください。v0.10.3 より後の release には GitHub のビルド
 アテステーションも付きます（`gh attestation verify`、
 [docs/PACKAGING.ja.md](docs/PACKAGING.ja.md#ビルドの検証) を参照）。
 
-> Free code signing provided by [SignPath.io](https://signpath.io/), certificate
-> by [SignPath Foundation](https://signpath.org/).
-
-### 署名対象
-
-- この project が
-  [GitHub Releases](https://github.com/ayame-editor/ayame-editor/releases) で配布する
-  Windows native executable。
-- macOS・Linux artifact は現在このコード署名ポリシーの対象外です。
-
-### Build・署名手順
-
-- Release artifact は、この公開 repository から
-  [GitHub Actions](https://github.com/ayame-editor/ayame-editor/actions) で build します。
-- Repository の release workflow が生成した artifact だけを SignPath に送信します。
-  秘密署名鍵は SignPath が保持し、この repository には保存しません。
-
-### Team role
-
-- Author: repository owner の [hjosugi](https://github.com/hjosugi) は、追加 review
-  なしで repository を変更できます。
-- Reviewer: [hjosugi](https://github.com/hjosugi) は、外部 contributor が提案した
-  変更を merge 前に review します。
-- Approver: [hjosugi](https://github.com/hjosugi) は、artifact の署名前にすべての
-  signing request を明示的に承認します。
-
-### Privacy
-
 Ayame は開いた document の内容や telemetry を upload しません。GitHub release の
 確認・download など、任意または設定済みの network 動作は
 [プライバシーポリシー](PRIVACY.ja.md)に記載しています。
-
-release workflow、secret、検証方法は
-[Windows コード署名](docs/PACKAGING.ja.md#windows-コード署名)を参照してください。
 
 ## ライセンス
 
