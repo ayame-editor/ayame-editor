@@ -2,6 +2,10 @@
 
 All notable changes to Ayame Editor are tracked here.
 
+## v0.10.4-alpha.1 - 2026-12-26
+
+- Updated `cookie` and Vite to clear security advisories.
+
 ## v0.10.3 - 2026-11-22
 
 - Restored syntax highlighting. An active analysis rule or Find query used to

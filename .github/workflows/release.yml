@@ -252,7 +252,11 @@ jobs:
           cat dist/*.sha256 > dist/SHA256SUMS
           gh release view "$tag" >/dev/null 2>&1 && mode=upload || mode=create
           if [ "$mode" = create ]; then
+            # A suffixed tag (v1.2.3-alpha.1) must not become the latest release.
+            prerelease=false
+            case "$tag" in *-*) prerelease=true ;; esac
             gh release create "$tag" dist/* \
+              --prerelease="$prerelease" \
               --title "$tag" \
               --target "$GITHUB_SHA" \
               --notes "Ayame ${tag}: native desktop app (Windows .exe, macOS .app, Linux binary). Linux needs WebKitGTK at runtime; Windows/macOS use the built-in system webview. Releases are not code-signed; verify with the .sha256 files or `gh attestation verify` (https://github.com/ayame-editor/ayame-editor/blob/main/docs/PACKAGING.md#verifying-a-build)."
